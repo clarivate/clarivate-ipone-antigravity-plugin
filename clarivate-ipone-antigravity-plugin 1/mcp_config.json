@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "trademarks": {
+      "url": "https://ipone.clarivate.com/trademarks/mcp"
+    },
+    "patents": {
+      "url": "https://ipone.clarivate.com/patents/mcp"
+    },
+    "litigation": {
+      "url": "https://ipone.clarivate.com/litigation/mcp"
+    }
+  }
+}

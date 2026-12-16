@@ -1,0 +1,83 @@
+Clarivate IPOne Plugin License
+
+Copyright (c) 2026 Clarivate and its affiliates. All rights reserved.
+
+This repository contains the Clarivate IPOne plugin, including its manifest
+(plugin.json), MCP server configuration (mcp_config.json), documentation
+(README.md), skills, instructions and visual assets (together, the "Plugin").
+By downloading, installing or using the Plugin, you agree to this license.
+
+1. License grant
+
+   Subject to the terms of this license, Clarivate grants you a limited,
+   non-exclusive, non-transferable, non-sublicensable and revocable license to
+   download, install and use the Plugin, without modification, solely to
+   connect a supported AI client (such as Google Antigravity) to the Clarivate
+   IPOne services that you are authorized to access.
+
+2. Clarivate services are licensed separately
+
+   The Plugin only points to Clarivate IPOne MCP services. Access to those
+   services, and to any data, content or results they return, requires a valid
+   Clarivate account or subscription and is governed exclusively by your
+   agreement with Clarivate. Nothing in this license grants any right to access
+   or use Clarivate services, data or content.
+
+3. Restrictions
+
+   Except as expressly permitted above, or as otherwise agreed in writing with
+   Clarivate, you may not:
+
+   (a) copy (other than as needed to install and use the Plugin), modify,
+       adapt, translate or create derivative works of the Plugin, including its
+       skills, prompts and instructions;
+   (b) distribute, publish, sublicense, sell, rent or otherwise make the Plugin,
+       or any part of it, available to any third party;
+   (c) use the Plugin, or any part of it, with services other than Clarivate
+       IPOne, or to develop a competing product or service; or
+   (d) remove or alter any copyright, trademark or other proprietary notice.
+
+4. Trademarks
+
+   Clarivate, IPOne, CompuMark, Derwent, Darts-IP and the Clarivate logo are
+   trademarks of Clarivate and its affiliates. This license grants no right to
+   use any Clarivate name, logo or trademark.
+
+5. Ownership
+
+   Clarivate and its licensors retain all right, title and interest in and to
+   the Plugin. All rights not expressly granted in this license are reserved.
+
+6. No legal advice
+
+   Results produced with the Plugin are provided for information only. They are
+   not legal advice and are not a substitute for a comprehensive clearance,
+   validity or freedom-to-operate search reviewed by a qualified professional.
+
+7. Disclaimer of warranties
+
+   THE PLUGIN IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+
+8. Limitation of liability
+
+   TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL
+   CLARIVATE, ITS AFFILIATES OR ITS LICENSORS BE LIABLE FOR ANY CLAIM, DAMAGES
+   OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+   ARISING FROM, OUT OF OR IN CONNECTION WITH THE PLUGIN OR THE USE OF OR OTHER
+   DEALINGS IN THE PLUGIN.
+
+9. Termination
+
+   This license ends automatically if you breach any of its terms or if your
+   authorization to access Clarivate IPOne services ends. When it ends, you must
+   stop using the Plugin and delete all copies of it.
+
+10. Order of precedence
+
+   If you have a separate written agreement with Clarivate that covers the
+   Plugin or Clarivate IPOne services, that agreement prevails over this
+   license to the extent of any conflict.
+
+For licensing questions, contact Clarivate: https://clarivate.com/
