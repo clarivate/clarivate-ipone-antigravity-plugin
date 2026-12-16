@@ -1,33 +1,39 @@
 # Clarivate IPOne for Antigravity
 
-This plugin connects Antigravity to Clarivate IPOne MCP servers across trademarks, patents, and IP litigation:
+Search trademarks, patents and IP litigation records in Antigravity using your Clarivate account. Your subscription determines which products and records you can access.
 
-| Server key | Tool prefix | Endpoint | Documentation |
-| :--- | :--- | :--- | :--- |
-| `trademarks` | `mcp_ipone_trademarks_` | `https://ipone.clarivate.com/trademarks/mcp` | [CompuMark MCP Docs](https://ipone.clarivate.com/trademarks/mcp/docs) |
-| `patents` | `mcp_ipone_patents_` | `https://ipone.clarivate.com/patents/mcp` | [Derwent Patents MCP Docs](https://ipone.clarivate.com/patents/mcp/docs) |
-| `litigation` | `mcp_ipone_litigation_` | `https://ipone.clarivate.com/litigation/mcp` | [Darts-IP Litigation MCP Docs](https://ipone.clarivate.com/litigation/mcp/docs) |
+## Get started
 
-Available tools depend on the signed-in account and product entitlements. Results are not legal advice or a substitute for an exhaustive clearance or freedom-to-operate search.
+1. Install **Clarivate IPOne** from the Antigravity Marketplace.
+2. Try a prompt below for a product you have access to.
+3. When prompted, sign in to Clarivate in your browser and authorize access. Return to Antigravity to continue. You may need to authorize each product separately.
 
-## Validate and test
+If a product is unavailable, check your account access with your Clarivate administrator. You can use the other products included in your subscription.
 
-From this directory, with the Antigravity CLI installed:
+## Try a search
 
-```bash
-agy plugin validate --strict .
-agy plugin install .
-agy plugin list --json
-```
+### CompuMark trademarks
 
-Local installation does not publish the plugin.
+> Find active US trademarks named NOVARA in Nice class 25. Show the owners, goods and registration numbers.
 
-## Authentication and publication
+For a preliminary knockout search, give the proposed mark, goods or services, and target markets. The bundled skill uses CompuMark and web search. It can also check related litigation if you have Darts-IP access.
 
-All three endpoints use OAuth 2.0. Confirm OAuth compatibility and test sign-in for each server (including accounts entitled to only a subset of the three products) before publication:
+> Run a knockout search for NOVARA for running shoes in the US and EU. Explain which similar marks warrant further review.
 
-- If a server supports open RFC 7591 dynamic client registration, confirm Antigravity can register and sign in.
-- If dynamic registration restricts redirect URIs, allowlist `https://antigravity.google/oauth-callback` for local surfaces and `https://antigravity.google.com/oauth/callback` for Remote Agents.
-- Otherwise, register an OAuth client with the required callback URIs. For a public PKCE client, configure its verified client ID as `oauth.clientId` in the server entry. For a confidential client, provide credentials through the Antigravity Marketplace partner intake form or Google partner contact; never commit a plaintext client secret.
+### Derwent patents
 
-After strict validation and authenticated end-to-end testing, submit the plugin through the Antigravity Marketplace partner intake form. This package has not been submitted or published.
+> Find patents on solid-state battery electrolytes published since 2024. Group the results by assignee and include the publication numbers.
+
+### Darts-IP litigation
+
+> Find EU trademark infringement cases involving footwear. Summarize the courts, parties and outcomes where available.
+
+## Product documentation
+
+[CompuMark](https://ipone.clarivate.com/trademarks/mcp/docs) · [Derwent](https://ipone.clarivate.com/patents/mcp/docs) · [Darts-IP](https://ipone.clarivate.com/litigation/mcp/docs)
+
+Review the underlying records before making decisions. A preliminary search does not replace professional legal advice or a comprehensive clearance, validity or freedom-to-operate search.
+
+## License
+
+Copyright 2026 Clarivate and its affiliates. The [Apache License 2.0](LICENSE) covers the plugin files, including the bundled skill and logo artwork. Access to Clarivate services and data requires separate authorization.
