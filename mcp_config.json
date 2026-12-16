@@ -1,13 +1,61 @@
 {
   "mcpServers": {
     "trademarks": {
-      "url": "https://ipone.clarivate.com/trademarks/mcp"
+      "url": "https://ipone.clarivate.com/trademarks/mcp",
+      "oauth": {
+        "clientId": "${IPONE_OAUTH_CLIENT_ID}",
+        "clientSecret": "${IPONE_OAUTH_CLIENT_SECRET}"
+      },
+      "variables": [
+        {
+          "name": "IPONE_OAUTH_CLIENT_ID",
+          "title": "Clarivate IPOne OAuth Client ID",
+          "description": "OAuth 2.0 Client ID registered for Clarivate IPOne MCP (redirect URI: https://antigravity.google/oauth-callback)."
+        },
+        {
+          "name": "IPONE_OAUTH_CLIENT_SECRET",
+          "title": "Clarivate IPOne OAuth Client Secret",
+          "description": "OAuth 2.0 Client Secret for the registered Clarivate IPOne confidential client."
+        }
+      ]
     },
     "patents": {
-      "url": "https://ipone.clarivate.com/patents/mcp"
+      "url": "https://ipone.clarivate.com/patents/mcp",
+      "oauth": {
+        "clientId": "${IPONE_OAUTH_CLIENT_ID}",
+        "clientSecret": "${IPONE_OAUTH_CLIENT_SECRET}"
+      },
+      "variables": [
+        {
+          "name": "IPONE_OAUTH_CLIENT_ID",
+          "title": "Clarivate IPOne OAuth Client ID",
+          "description": "OAuth 2.0 Client ID registered for Clarivate IPOne MCP (redirect URI: https://antigravity.google/oauth-callback)."
+        },
+        {
+          "name": "IPONE_OAUTH_CLIENT_SECRET",
+          "title": "Clarivate IPOne OAuth Client Secret",
+          "description": "OAuth 2.0 Client Secret for the registered Clarivate IPOne confidential client."
+        }
+      ]
     },
     "litigation": {
-      "url": "https://ipone.clarivate.com/litigation/mcp"
+      "url": "https://ipone.clarivate.com/litigation/mcp",
+      "oauth": {
+        "clientId": "${IPONE_OAUTH_CLIENT_ID}",
+        "clientSecret": "${IPONE_OAUTH_CLIENT_SECRET}"
+      },
+      "variables": [
+        {
+          "name": "IPONE_OAUTH_CLIENT_ID",
+          "title": "Clarivate IPOne OAuth Client ID",
+          "description": "OAuth 2.0 Client ID registered for Clarivate IPOne MCP (redirect URI: https://antigravity.google/oauth-callback)."
+        },
+        {
+          "name": "IPONE_OAUTH_CLIENT_SECRET",
+          "title": "Clarivate IPOne OAuth Client Secret",
+          "description": "OAuth 2.0 Client Secret for the registered Clarivate IPOne confidential client."
+        }
+      ]
     }
   }
 }
