@@ -16,9 +16,9 @@ If a product is unavailable, check your account access with your Clarivate admin
 
 > Find active US trademarks named NOVARA in Nice class 25. Show the owners, goods and registration numbers.
 
-For a preliminary knockout search, give the proposed mark, goods or services, and target markets. The bundled skill uses CompuMark and web search. It can also check related litigation if you have Darts-IP access.
+For a preliminary knockout search, specify the mark, intended goods or services, Nice classes and target registration offices. The bundled skill uses CompuMark and web search. It can also check related litigation if you have Darts-IP access.
 
-> Run a knockout search for NOVARA for running shoes in the US and EU. Explain which similar marks warrant further review.
+> Run a knockout search for NOVARA for running shoes in Nice class 25 in the US and EU. Explain which similar marks warrant further review.
 
 ### Derwent patents
 

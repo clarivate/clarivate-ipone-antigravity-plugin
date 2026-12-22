@@ -16,7 +16,8 @@ description: >-
   questions with no specific mark, or requests for legal advice or
   registrability opinions — this is an informational first-pass screen only.
 compatibility: Requires the IPOne CompuMark trademark connector and web search. IPOne litigation connector optional.
-# Skill version: 5.1.0
+metadata:
+  version: "6.0.0"
 ---
  
 # Trademark Knockout Search
@@ -38,6 +39,7 @@ Get all these parameters from the user.
 If any are missing or ambiguous, ask the user for clarification before starting the knockout workflow.
  
 * Mark name
+* Goods or services intended to be covered by the mark
 * Nice class(es)
 * Registration Office(s)
  
@@ -73,7 +75,7 @@ japanesePhonetics: false
 centralEuropeanPhonetics: false
  
 Classes:
-* a search with no classes set -> use the user's classes. For multiclass queries, use comma-separated class values within a single field entry. For example, a search in class 3 and class 4 should be passed as one entry with value `"3, 4"`.
+* a search with no classes set -> use the user's classes as two-digit numbers. For multiclass queries, use comma-separated class values without spaces within a single field entry. For example, a search in class 3 and class 4 should be passed as one entry with value `"03,04"`.
 * a search with classes: all -> omit the class field (searches across all classes)
 
 **Country searches**
@@ -137,7 +139,7 @@ After finishing this step, surface this message to the user (when the litigation
 ### 1. Collect trademark data
  
 * Get trademark IDs following the search strategy.
-* Get the content of these trademarks.
+* Get the content of these trademarks. When goods and services are omitted because they are too long, retrieve them using `trademark-goods`.
 * Review the trademarks content and select the five most relevant trademarks, prioritizing active marks whose names are closest to the searched name.
 * Retrieve full-text URLs for the Top 5
 * If the litigation check is included, build the litigation target list:
@@ -148,13 +150,13 @@ After finishing this step, surface this message to the user (when the litigation
  
 The litigation queries are independent of each other and of the web searches: issue them together in a single turn if parallel tool calls are supported; otherwise run the litigation check first, then the web search.
  
-Apply to every litigation query: CASE_DOMAIN EQ TRADEMARK and FIRST_ACTION_TYPE NE ADMINISTRATIVE_HEARINGS — administrative hearings are out of scope for this check.
+Apply to every litigation query: CASE_DOMAIN IN ["TRADEMARK"] and FIRST_ACTION_TYPE NE ADMINISTRATIVE_HEARINGS — administrative hearings are out of scope for this check.
  
 Run three query groups with the litigation tools, nothing more:
  
-1. Cases on the mark name — search_cases with TRADEMARK_VERBAL_ELEMENT LIKE `%<MARK>%`, limit 10. The response includes the total count. Validate that returned verbal elements are actually similar to the mark and ignore noise — short or common marks match aggressively. If relevant cases exist, retrieve details for at most the 5 most relevant GUIDs in a single get_case_details call.
+1. Cases on the mark name — search_cases with TRADEMARK_VERBAL_ELEMENT LIKE `%<MARK>%`, limit 10. The response includes the total count. Validate that returned verbal elements are actually similar to the mark and ignore noise — short or common marks match aggressively. If relevant cases exist, retrieve details for at most the 5 most relevant GUIDs in a single get_case_details call. For the selected cases, retrieve their status in a single additional search_cases call using GUID IN [selected GUIDs] and group_by [GUID, CASE_STATUS]. If unavailable, leave the status blank.
 2. Cases involving the Top 5 marks — one search_cases call with TRADEMARK_VERBAL_ELEMENT IN [the Top 5 verbal elements].
-3. Owner litigiousness — for each distinct owner in the target list, two count-only calls (limit 1, read the total from the response): one with PARTY_PLAINTIFF_NAME LIKE `%<OWNER>%`, one with PARTY_DEFENDANT_NAME LIKE `%<OWNER>%`. Use the distinctive part of the owner name without legal suffixes (`%ACME%` rather than `%ACME HOLDINGS GMBH%`); if the name is generic, sanity-check that the counts are not inflated by unrelated parties.
+3. Owner litigiousness — for each distinct owner in the target list, two count-only calls (limit 1, read the total from the response): one with PARTY_PLAINTIFF_NAME LIKE `%<OWNER>%`, one with PARTY_DEFENDANT_NAME LIKE `%<OWNER>%`. Use the distinctive part of the owner name without legal suffixes (`%ACME%` rather than `%ACME HOLDINGS GMBH%`); before labeling an owner as litigious, group the results by party name to identify unrelated parties. If needed, rerun the counts using IN with only the verified owner names.
  
 Boundaries:
  
@@ -281,7 +283,7 @@ Date of report: [DATE]
  
 | Item                            | Result                                 |
 | ------------------------------- | -------------------------------------- |
-| Cases found on the mark name    | [NUMBER — X open / Y closed, or None]  |
+| Cases found on the mark name    | [NUMBER or None]                       |
 | Cases involving the Top 5 marks | [NUMBER or None]                       |
 | Owners checked                  | [LIST or None]                         |
 | Litigious owner identified      | [Yes — OWNER / No]                     |
@@ -290,7 +292,7 @@ Date of report: [DATE]
  
 | Parties                 | Court / Jurisdiction | First action | Status          | Resolution        | Date   |
 | ----------------------- | -------------------- | ------------ | --------------- | ----------------- | ------ |
-| [PLAINTIFF v DEFENDANT] | [COURT, COUNTRY]     | [TYPE]       | [Open / Closed] | [RESOLUTION or —] | [DATE] |
+| [PLAINTIFF v DEFENDANT] | [COURT, COUNTRY]     | [TYPE]       | [Open / Closed / Inactive / —] | [RESOLUTION or —] | [DATE] |
  
 ... up to 5 rows
  

@@ -3,7 +3,7 @@
   "name": "ipone",
   "displayName": "Clarivate IPOne",
   "description": "Search global trademark registers, patent databases, and IP litigation records with Clarivate IPOne (CompuMark, Derwent, and Darts-IP).",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "logo": "assets/clarivate-marketplace-icon-300x300.png",
   "suggestedPrompts": [
     "Search for active trademarks named NOVARA in Nice class 25 in the United States.",
